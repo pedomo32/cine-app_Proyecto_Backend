@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Nueva Venta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #fff; }
+        .form-card { background-color: #1e1e1e; border: 1px solid #333; border-radius: 15px; }
+        .form-control, .form-select { background-color: #2b2b2b !important; color: #fff !important; border-color: #444 !important; }
+        .form-control:focus, .form-select:focus { border-color: #e50914 !important; box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25) !important; }
+        .total-box { background-color: #121212; border: 1px dashed #e50914; }
+    </style>
+</head>
+<body>
+
+    <%- include('../partials/navbar') %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card form-card p-4 shadow-lg text-white">
+                    <h2 class="fw-bold text-center text-danger mb-4"><i class="bi bi-cash-coin"></i> Registrar Venta</h2>
+
+                    <form action="/ventas" method="POST">
+                        <div class="mb-3">
+                            <label for="funcion_id" class="form-label fw-semibold">Seleccionar Función</label>
+                            <select class="form-select form-select-lg" id="funcion_id" name="funcion_id" required>
+                                <option value="" selected disabled>Elige una función...</option>
+                                <% funciones.forEach(f => { %>
+                                    <option value="<%= f.id %>" data-precio="<%= f.precio %>">
+                                        <%= f.titulo %> | <%= new Date(f.fecha_hora).toLocaleDateString() %> | <%= f.sala %> ($<%= f.precio %>)
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <input type="hidden" id="precio_unitario" name="precio_unitario" value="0">
+
+                        <div class="mb-4">
+                            <label for="cantidad_boletas" class="form-label fw-semibold">Cantidad de Boletos</label>
+                            <input type="number" class="form-control form-control-lg" id="cantidad_boletas" name="cantidad_boletas" min="1" max="20" placeholder="0" required>
+                        </div>
+
+                        <div class="total-box p-3 rounded mb-4 text-center">
+                            <span class="text-muted d-block mb-1">Total a Pagar</span>
+                            <h1 class="text-success m-0 fw-bold" id="total_display">$0.00</h1>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold"><i class="bi bi-check-circle"></i> Confirmar Venta</button>
+                            <a href="/ventas" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const funcionSelect = document.getElementById('funcion_id');
+        const cantidadInput = document.getElementById('cantidad_boletas');
+        const precioUnitarioInput = document.getElementById('precio_unitario');
+        const totalDisplay = document.getElementById('total_display');
+
+        function calcularTotal() {
+            const funcionOption = funcionSelect.options[funcionSelect.selectedIndex];
+            const precio = parseFloat(funcionOption.getAttribute('data-precio')) || 0;
+            const cantidad = parseInt(cantidadInput.value) || 0;
+            
+            precioUnitarioInput.value = precio; // Llenamos el input oculto
+            const total = precio * cantidad;
+            
+            totalDisplay.textContent = `$${total.toFixed(2)}`;
+        }
+
+        funcionSelect.addEventListener('change', calcularTotal);
+        cantidadInput.addEventListener('input', calcularTotal);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

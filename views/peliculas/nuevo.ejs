@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Nueva Película</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #fff; }
+        .form-card { background-color: #1e1e1e; border: 1px solid #333; border-radius: 15px; }
+        .subtitulo-legible { color: #cccccc !important; }
+        .ayuda-legible { color: #aaaaaa !important; }
+        .form-control::placeholder { color: #888888 !important; }
+    </style>
+</head>
+<body>
+
+    <%- include('../partials/navbar') %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card form-card p-4 shadow-lg text-white">
+                    <!-- TÍTULOS Y SUBTÍTULOS CORREGIDOS -->
+                    <h2 class="fw-bold text-center text-danger mb-1"><i class="bi bi-film"></i> Añadir Película</h2>
+                    <p class="text-center subtitulo-legible mb-4">Ingresa los detalles para la nueva cartelera</p>
+
+                    <% if (typeof error !== 'undefined' && error) { %>
+                        <div class="alert alert-danger" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> <%= error %>
+                        </div>
+                    <% } %>
+
+                    <form action="/peliculas" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label text-light fw-semibold">Título de la Película</label>
+                            <input type="text" class="form-control form-control-lg bg-dark text-white border-secondary" id="titulo" name="titulo" placeholder="Ej. Interstellar" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="genero" class="form-label text-light fw-semibold">Género</label>
+                                <input type="text" class="form-control bg-dark text-white border-secondary" id="genero" name="genero" placeholder="Ej. Ciencia Ficción" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="duracion" class="form-label text-light fw-semibold">Duración (minutos)</label>
+                                <input type="number" class="form-control bg-dark text-white border-secondary" id="duracion" name="duracion" placeholder="Ej. 169" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="imagen" class="form-label text-light fw-semibold">Póster de la Película</label>
+                            <input type="file" class="form-control bg-dark text-white border-secondary" id="imagen" name="imagen" accept="image/*" required>
+                            <!-- TEXTO DE AYUDA CORREGIDO -->
+                            <small class="ayuda-legible d-block mt-1">Solo formatos JPG, PNG o WEBP</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold">Guardar Película</button>
+                            <a href="/peliculas" class="btn btn-outline-secondary text-light">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

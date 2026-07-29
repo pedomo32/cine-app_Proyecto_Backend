@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Gestión de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #fff; }
+        .table-custom { background-color: #1e1e1e; border-radius: 12px; overflow: hidden; }
+        .table-custom th { background-color: #2b2b2b; color: #e50914; }
+        .modal-content { background-color: #1e1e1e; color: #fff; border: 1px solid #333; }
+        .form-control { background-color: #2b2b2b !important; color: #fff !important; border-color: #444 !important; }
+    </style>
+</head>
+<body>
+
+    <%- include('../partials/navbar') %>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-6 fw-bold border-start border-danger border-5 ps-3">Lista de Clientes</h1>
+            <span class="badge bg-secondary p-2"><i class="bi bi-shield-lock me-1"></i> Rol: <%= usuario.rol %></span>
+        </div>
+
+        <div class="table-responsive shadow-lg table-custom p-3">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo Electrónico</th>
+                        <th>Fecha De Registro</th>
+                        <% if (usuario.rol === 'Admin') { %>
+                            <th class="text-center">Acciones</th>
+                        <% } %>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (clientes && clientes.length > 0) { %>
+                        <% clientes.forEach(c => { %>
+                            <tr>
+                                <td><span class="badge bg-dark">#<%= c.id %></span></td>
+                                <td class="fw-bold"><%= c.nombre %></td>
+                                <td><i class="bi bi-envelope text-danger me-1"></i> <%= c.email %></td>
+                                <td class="small text-white-50">
+                                    <i class="bi bi-calendar-event me-1"></i><%= new Date(c.creado_en).toLocaleDateString() %>
+                                </td>
+                                
+                                <% if (usuario.rol === 'Admin') { %>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-outline-warning me-1" data-bs-toggle="modal" data-bs-target="#editModal<%= c.id %>">
+                                            <i class="bi bi-pencil-square"></i> Editar
+                                        </button>
+                                        
+                                        <form action="/usuarios/eliminar/<%= c.id %>" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este cliente?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                <% } %>
+                            </tr>
+
+                            <% if (usuario.rol === 'Admin') { %>
+                                <div class="modal fade" id="editModal<%= c.id %>" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header border-secondary">
+                                                <h5 class="modal-title text-danger fw-bold">Editar Cliente #<%= c.id %></h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <form action="/usuarios/editar/<%= c.id %>" method="POST">
+                                                <div class="modal-body">
+                                                    <div class="mb-3 text-start">
+                                                        <label class="form-label">Nombre</label>
+                                                        <input type="text" name="nombre" class="form-control" value="<%= c.nombre %>" required>
+                                                    </div>
+                                                    <div class="mb-3 text-start">
+                                                        <label class="form-label">Correo Electrónico</label>
+                                                        <input type="email" name="email" class="form-control" value="<%= c.email %>" required>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer border-secondary">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                                    <button type="submit" class="btn btn-danger fw-bold">Guardar Cambios</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% } %>
+
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="<%= usuario.rol === 'Admin' ? '5' : '4' %>" class="text-center py-4 text-muted">No hay clientes registrados.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

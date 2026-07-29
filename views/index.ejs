@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #e50914 !important; 
+        }
+        .hero-section {
+            background: linear-gradient(to bottom, rgba(18,18,18,0.3), rgba(18,18,18,1)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+        .btn-cine {
+            background-color: #e50914;
+            color: white;
+            border: none;
+        }
+        .btn-cine:hover {
+            background-color: #b20710;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<%- include('partials/navbar') %>
+
+    <!-- Contenido Hero -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Vive la Magia del Cine</h1>
+            <p class="lead mb-5 fs-4 text-light opacity-75">Las mejores películas, en la mejor calidad. Reserva tu asiento hoy mismo.</p>
+            <a href="/peliculas" class="btn btn-cine btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">VER CARTELERA</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
