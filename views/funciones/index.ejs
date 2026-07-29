@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Horarios y Funciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #fff; }
+        .table-dark-custom {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .table-dark-custom th { background-color: #2b2b2b; color: #e50914; }
+    </style>
+</head>
+<body>
+
+    <%- include('../partials/navbar') %>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-5 fw-bold border-start border-danger border-5 ps-3">Próximas Funciones</h1>
+            <% if (typeof usuario !== 'undefined' && usuario && (usuario.rol === 'Admin' || usuario.rol === 'Empleado')) { %>
+                <a href="/funciones/nuevo" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Agregar Función</a>
+            <% } %>
+        </div>
+
+        <div class="table-responsive shadow-lg table-dark-custom p-3">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Película</th>
+                        <th>Sala</th>
+                        <th>Fecha y Hora</th>
+                        <th>Precio</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (typeof funciones !== 'undefined' && funciones.length > 0) { %>
+                        <% funciones.forEach(f => { %>
+                            <tr>
+                                <td class="fw-bold fs-5 text-uppercase">
+                                    <i class="bi bi-film text-danger me-2"></i><%= f.pelicula_titulo || f.pelicula %>
+                                </td>
+                                <td><span class="badge bg-secondary"><%= f.sala_nombre || f.sala %></span></td>
+                                <td><i class="bi bi-clock text-warning me-1"></i> <%= f.horario || (f.fecha_hora ? new Date(f.fecha_hora).toLocaleString() : 'N/A') %></td>
+                                <td class="text-success fw-bold">
+                                    $<%= parseFloat(f.precio || 0).toFixed(2) %>
+                                </td>
+                                
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <!-- Botón de Reservar -->
+                                        <a href="/reservaciones/nuevo?funcion_id=<%= f.id %>" class="btn btn-sm btn-danger fw-bold px-3 rounded-pill">
+                                            <i class="bi bi-ticket-perforated"></i> Reservar
+                                        </a>
+
+                                        <!-- Botones Admin / Empleado -->
+                                        <% if (typeof usuario !== 'undefined' && usuario && (usuario.rol === 'Admin' || usuario.rol === 'Empleado')) { %>
+                                            <a href="/funciones/<%= f.id %>/editar" class="btn btn-sm btn-outline-warning" title="Editar">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                            <form action="/funciones/<%= f.id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('¿Deseas cancelar esta función?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash-fill"></i>
+                                                </button>
+                                            </form>
+                                        <% } %>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No hay funciones programadas por el momento.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

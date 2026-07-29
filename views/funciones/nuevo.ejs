@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine UVM | Nueva Función</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #121212; color: #fff; }
+        .form-card { background-color: #1e1e1e; border: 1px solid #333; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+    <%- include('../partials/navbar') %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card form-card p-4 shadow-lg text-white">
+                    <h2 class="fw-bold text-center text-danger mb-4"><i class="bi bi-calendar-event"></i> Crear Nueva Función</h2>
+
+                    <% if (typeof error !== 'undefined' && error) { %>
+                        <div class="alert alert-danger" role="alert"><%= error %></div>
+                    <% } %>
+
+                    <form action="/funciones" method="POST">
+                        <div class="mb-3">
+                            <label for="pelicula_id" class="form-label text-light">ID de Película</label>
+                            <input type="number" class="form-control form-control-lg bg-dark text-white border-secondary" id="pelicula_id" name="pelicula_id" required placeholder="Ej. 1">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="sala_id" class="form-label text-light">ID de Sala</label>
+                            <input type="number" class="form-control form-control-lg bg-dark text-white border-secondary" id="sala_id" name="sala_id" required placeholder="Ej. 2">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="horario" class="form-label text-light">Fecha y Horario</label>
+                            <input type="datetime-local" class="form-control form-control-lg bg-dark text-white border-secondary" id="horario" name="horario" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold">Guardar Función</button>
+                            <a href="/funciones" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
